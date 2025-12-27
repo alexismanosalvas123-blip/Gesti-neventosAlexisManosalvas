@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Institucional - HCI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans min-h-screen">
+
+    <nav class="bg-blue-900 text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tight">Gestión de Eventos</h1>
+            <div class="flex space-x-6">
+                <button onclick="showTab('eventos')" class="hover:text-blue-300 transition">Eventos</button>
+                <button onclick="showTab('ubicaciones')" class="hover:text-blue-300 transition">Ubicaciones</button>
+                <button onclick="showTab('contactos')" class="hover:text-blue-300 transition">Contactos</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6">
+        <section id="eventos" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold mb-4 text-blue-800">Registrar Evento</h2>
+                    <form id="formEventos" class="space-y-3">
+                        <input name="titulo" type="text" placeholder="Título del evento" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500 outline-none" required>
+                        <input name="invitados" type="text" placeholder="Invitados (ej: Dr. García)" class="w-full border p-2 rounded shadow-sm">
+                        
+                        <div class="w-full">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">FECHA Y HORA</label>
+                            <input name="fecha" type="datetime-local" class="w-full border p-2 rounded text-sm" required>
+                        </div>
+
+                        <textarea name="descripcion" placeholder="Descripción breve" class="w-full border p-2 rounded" rows="2"></textarea>
+                        
+                        <div class="grid grid-cols-2 gap-2">
+                            <select name="repeticion" class="border p-2 rounded text-sm">
+                                <option value="ninguna">Sin repetición</option>
+                                <option value="semanal">Semanal</option>
+                                <option value="mensual">Mensual</option>
+                            </select>
+                            <input name="recordatorio" type="time" class="border p-2 rounded text-sm" title="Hora del recordatorio">
+                        </div>
+                        <input name="clasificacion" type="text" placeholder="Clasificación (Taller, etc.)" class="w-full border p-2 rounded shadow-sm">
+                        <input name="lugar" type="text" placeholder="Lugar físico" class="w-full border p-2 rounded shadow-sm">
+                        <button type="submit" class="w-full bg-blue-700 text-white py-2 rounded-lg font-semibold hover:bg-blue-800 transition">Guardar Evento</button>
+                    </form>
+                </div>
+                <div class="lg:col-span-2">
+                    <h2 class="text-xl font-bold mb-4 text-slate-700">Listado de Eventos</h2>
+                    <div id="listaEventos" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ubicaciones" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold mb-4 text-emerald-800">Nueva Ubicación</h2>
+                    <form id="formUbicaciones" class="space-y-4">
+                        <input name="titulo" type="text" placeholder="Nombre del lugar" class="w-full border p-2 rounded" required>
+                        <input name="direccion" type="text" placeholder="Dirección exacta" class="w-full border p-2 rounded">
+                        <input name="coordenadas" type="text" placeholder="Coordenadas (Lat, Lon)" class="w-full border p-2 rounded">
+                        <button type="submit" class="w-full bg-emerald-700 text-white py-2 rounded-lg font-semibold hover:bg-emerald-800 transition">Guardar Ubicación</button>
+                    </form>
+                </div>
+                <div class="lg:col-span-2">
+                    <h2 class="text-xl font-bold mb-4 text-slate-700">Ubicaciones Registradas</h2>
+                    <div id="listaUbicaciones" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contactos" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold mb-4 text-purple-800">Nuevo Contacto</h2>
+                    <form id="formContactos" class="space-y-3">
+                        <select name="saludo" class="w-full border p-2 rounded">
+                            <option>Sr.</option><option>Sra.</option><option>Dr.</option><option>Msc.</option>
+                        </select>
+                        <input name="nombre" type="text" placeholder="Nombre completo" class="w-full border p-2 rounded" required>
+                        <input name="identificacion" type="text" placeholder="Cédula / ID" class="w-full border p-2 rounded">
+                        <input name="email" type="email" placeholder="Correo electrónico" class="w-full border p-2 rounded">
+                        <input name="telefono" type="tel" placeholder="Teléfono" class="w-full border p-2 rounded">
+                        <input name="foto" type="text" placeholder="URL de Fotografía" class="w-full border p-2 rounded">
+                        <button type="submit" class="w-full bg-purple-700 text-white py-2 rounded-lg font-semibold hover:bg-purple-800 transition">Guardar Contacto</button>
+                    </form>
+                </div>
+                <div class="lg:col-span-2">
+                    <h2 class="text-xl font-bold mb-4 text-slate-700">Directorio de Contactos</h2>
+                    <div id="listaContactos" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+        }
+
+        window.onload = () => {
+            renderList('eventos', 'listaEventos');
+            renderList('ubicaciones', 'listaUbicaciones');
+            renderList('contactos', 'listaContactos');
+        };
+
+        function handleForm(formId, storageKey, listId) {
+            document.getElementById(formId).addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData.entries());
+                let db = JSON.parse(localStorage.getItem(storageKey)) || [];
+                db.push(data);
+                localStorage.setItem(storageKey, JSON.stringify(db));
+                this.reset();
+                renderList(storageKey, listId);
+                alert('Registro guardado');
+            });
+        }
+
+        function renderList(key, containerId) {
+            const container = document.getElementById(containerId);
+            const items = JSON.parse(localStorage.getItem(key)) || [];
+            container.innerHTML = items.length === 0 ? '<p class="text-slate-400 italic">No hay registros.</p>' : '';
+            
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500 mb-2 relative group";
+                if(key === 'ubicaciones') card.classList.replace('border-blue-500', 'border-emerald-500');
+                if(key === 'contactos') card.classList.replace('border-blue-500', 'border-purple-500');
+
+                let content = `<div class="font-bold text-slate-800 uppercase text-xs mb-1">${item.titulo || item.nombre}</div>`;
+                for (let prop in item) {
+                    if(prop !== 'titulo' && prop !== 'nombre' && item[prop]) {
+                        content += `<div class="text-[10px] text-slate-500"><strong>${prop.toUpperCase()}:</strong> ${item[prop]}</div>`;
+                    }
+                }
+                card.innerHTML = content + `<button onclick="deleteItem('${key}', ${index}, '${containerId}')" class="absolute top-2 right-2 text-red-400 opacity-0 group-hover:opacity-100 transition text-xs font-bold">X</button>`;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteItem(key, index, containerId) {
+            let db = JSON.parse(localStorage.getItem(key));
+            db.splice(index, 1);
+            localStorage.setItem(key, JSON.stringify(db));
+            renderList(key, containerId);
+        }
+
+        handleForm('formEventos', 'eventos', 'listaEventos');
+        handleForm('formUbicaciones', 'ubicaciones', 'listaUbicaciones');
+        handleForm('formContactos', 'contactos', 'listaContactos');
+    </script>
+</body>
+</html>
